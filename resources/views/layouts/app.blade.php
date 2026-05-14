@@ -6,8 +6,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         @stack('styles')
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
+        <title>{{ config('app.name') }}</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.io">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
