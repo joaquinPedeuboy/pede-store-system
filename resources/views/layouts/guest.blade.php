@@ -19,7 +19,7 @@
 
         <div class="flex justify-center">
             <a href="/">
-                <x-application-logo />
+                <x-application-logo class="w-64 md:w-56 xl:w-full md:max-w-sm"/>
             </a>
         </div>
 

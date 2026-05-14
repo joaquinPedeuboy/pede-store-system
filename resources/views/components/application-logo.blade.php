@@ -1,1 +1,1 @@
-<img src="{{ asset('images/logo2.png') }}" alt="Logo" class="w-64 md:w-full md:max-w-sm object-contain">
+<img src="{{ asset('images/logo2.png') }}" alt="Logo" {{ $attributes->merge(['class' => 'object-contain']) }}>
