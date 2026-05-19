@@ -57,10 +57,10 @@
 
                     <div class="relative flex-1">
                         <!-- VIDEO -->
-                        <div id="scanner" class="w-full h-full z-0"></div>
+                        <div id="scanner" class="absolute inset-0 overflow-hidden"></div>
 
                         <!-- Overlay con hueco -->
-                        <div class="absolute inset-0 flex items-center justify-center -translate-y-8 pointer-events-none z-10">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
     
                             <!-- Oscurecer todo -->
                             <div class="absolute inset-0 bg-black opacity-50"></div>
@@ -382,38 +382,57 @@ function startScanner() {
             type: "LiveStream",
             target: scanner,
             constraints: {
-                facingMode: "environment"
+                facingMode: {
+                    ideal: "environment"
+                },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+                aspectRatio: { ideal: 1.7777777778 }
+            },
+            area: {
+                top: "40%",
+                right: "15%",
+                left: "15%",
+                bottom: "40%"
             }
         },
-        decoder: {
-            readers: ["ean_reader", "ean_8_reader", "code_128_reader"]
-        },
-        locate: true,
+        locate: false,
         locator: {
-            patchSize: "medium",
-            halfSample: true
+            patchSize: "large",
+            halfSample: false,
+        },
+        numOfWorkers: navigator.hardwareConcurrency || 4,
+        frequency: 7,
+        decoder: {
+            readers: ["ean_reader", "ean_8_reader"]
         },
     }, function (err) {
         if (err) {
             console.error(err);
+            alert('No se pudo acceder a la cámara');
+            closeScannerModal();
             return;
         }
 
         scannerRunning = true;
         Quagga.start();
+        const video = scanner.querySelector('video');
+
+        if (video) {
+            video.setAttribute('playsinline', true);
+            video.setAttribute('autoplay', true);
+            video.setAttribute('muted', true);
+        }
     });
 
-    if (typeof Quagga.offDetected === 'function') {
-        Quagga.offDetected();
-    }
+    Quagga.offDetected();
 
     Quagga.onDetected(function (result) {
         if (detectedOnce) return;
-        detectedOnce = true;
-
         const code = result?.codeResult?.code;
         if (!code) return;
-
+        detectedOnce = true;
+        Quagga.stop();
         if (navigator.vibrate) navigator.vibrate(200);
 
         input.value = code;

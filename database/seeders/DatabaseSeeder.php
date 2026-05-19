@@ -16,9 +16,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminUserSeeder::class,
             CategoriesSeeder::class,
+            ProductsSeeder::class,
             SizesSeeder::class,
             ColorSeeder::class
-            // ProductsSeeder::class,
         ]);
     }
 }

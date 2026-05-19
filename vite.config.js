@@ -8,4 +8,14 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+
+    server: {
+        host: '0.0.0.0',
+        port: 5174,
+        hmr: {
+            host: 'trailing-wrecking-jacket.ngrok-free.dev',
+            protocol: 'wss'
+        },
+        origin: 'trailing-wrecking-jacket.ngrok-free.dev',
+    }
 });
